@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Christian Neusser &ndash; Professor of Practice in Mittelstand Strategy | Frankfurt School</title>
+<style>
+  :root {
+    --navy: #1A3A5C;
+    --teal: #0D7EA0;
+    --gold: #E8A020;
+    --light: #F4F7FA;
+    --text: #2C2C2C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.7; color: var(--text); }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  nav { position: fixed; top: 0; width: 100%; background: var(--navy); z-index: 100; height: 60px; display: flex; align-items: center; padding: 0 2rem; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+  nav .logo { color: var(--gold); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.5px; }
+  nav ul { list-style: none; display: flex; gap: 1.5rem; }
+  nav ul li a { color: #cdd5e0; font-size: 0.88rem; transition: color 0.2s; }
+  nav ul li a:hover { color: var(--gold); text-decoration: none; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: white; transition: 0.3s; }
+
+  #hero { background: linear-gradient(135deg, var(--navy) 0%, #0f5070 60%, var(--teal) 100%); color: white; padding: 7rem 2rem 4rem; text-align: center; min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #hero .subtitle { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.75rem; font-weight: 600; }
+  #hero h1 { font-size: 2.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+  #hero .tagline { font-size: 1.15rem; opacity: 0.85; margin-bottom: 1.5rem; max-width: 720px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 1.5rem; }
+  .badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 0.3rem 0.9rem; font-size: 0.82rem; }
+  .cta-btn { background: var(--gold); color: var(--navy); padding: 0.7rem 1.8rem; border-radius: 4px; font-weight: 700; font-size: 0.95rem; display: inline-block; transition: opacity 0.2s; }
+  .cta-btn:hover { opacity: 0.88; text-decoration: none; }
+
+  section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+  section.alt-bg, div.alt-bg { background: var(--light); max-width: 100%; }
+  section.alt-bg > .inner, div.alt-bg > .inner { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+  h2.section-title { font-size: 1.8rem; color: var(--navy); margin-bottom: 0.4rem; border-bottom: 3px solid var(--teal); padding-bottom: 0.4rem; display: inline-block; }
+  .section-lead { color: #555; margin-bottom: 2rem; font-size: 1rem; }
+
+  .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+  .card { background: white; border-radius: 6px; padding: 1.8rem; box-shadow: 0 2px 8px rgba(0,0,0,0.07); border-top: 4px solid var(--teal); }
+  .card .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .card h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .card p { font-size: 0.92rem; color: #555; }
+
+  .stats-row { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 1.5rem 0; }
+  .stat { background: var(--navy); color: white; border-radius: 6px; padding: 1.2rem 1.5rem; text-align: center; min-width: 130px; flex: 1; }
+  .stat .num { font-size: 2.2rem; font-weight: 700; color: var(--gold); }
+  .stat .lbl { font-size: 0.8rem; opacity: 0.8; margin-top: 0.2rem; }
+
+  .criteria-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+  .criteria-table th { background: var(--navy); color: white; padding: 0.7rem 1rem; text-align: left; font-size: 0.9rem; }
+  .criteria-table td { padding: 0.6rem 1rem; border-bottom: 1px solid #e0e5ec; font-size: 0.92rem; vertical-align: top; }
+  .criteria-table tr:nth-child(even) td { background: #f7f9fc; }
+  .check { color: #1A8A35; font-weight: 700; }
+  .tag-muss { background: #C0392B; color: white; border-radius: 12px; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 700; }
+  .tag-soll { background: var(--teal); color: white; border-radius: 12px; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 700; }
+  .tag-kann { background: var(--gold); color: var(--navy); border-radius: 12px; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 700; }
+
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--teal), var(--navy)); }
+  .tl-item { position: relative; margin-bottom: 1.5rem; padding-left: 1rem; }
+  .tl-item::before { content: ''; position: absolute; left: -1.65rem; top: 0.4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 2px solid var(--navy); }
+  .tl-item .tl-date { font-size: 0.82rem; color: var(--teal); font-weight: 600; margin-bottom: 0.15rem; }
+  .tl-item .tl-title { font-weight: 700; color: var(--navy); }
+  .tl-item .tl-desc { font-size: 0.9rem; color: #555; }
+
+  .teach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+  .teach-card { background: white; border-radius: 6px; padding: 1.4rem; box-shadow: 0 2px 6px rgba(0,0,0,0.07); border-left: 4px solid var(--teal); }
+  .teach-card h4 { color: var(--navy); font-size: 0.98rem; margin-bottom: 0.4rem; }
+  .teach-card p { font-size: 0.88rem; color: #555; }
+
+  .pub-card { background: white; border-radius: 4px; padding: 1rem 1.2rem; margin-bottom: 0.8rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-left: 4px solid var(--teal); }
+  .pub-card.forthcoming { border-left-color: var(--gold); }
+  .pub-card.review { border-left-color: #aaa; }
+  .pub-status { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 10px; margin-bottom: 0.4rem; }
+  .pub-status.published { background: #1A8A35; color: white; }
+  .pub-status.forthcoming { background: var(--gold); color: var(--navy); }
+  .pub-status.review { background: #888; color: white; }
+  .pub-card p { font-size: 0.88rem; color: #444; }
+
+  .research-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+  .pillar { background: var(--navy); color: white; border-radius: 6px; padding: 1.5rem; }
+  .pillar h3 { color: var(--gold); font-size: 1rem; margin-bottom: 0.5rem; }
+  .pillar p { font-size: 0.88rem; opacity: 0.85; }
+  .pillar .journal-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+  .pillar .pill { background: rgba(255,255,255,0.12); border-radius: 12px; padding: 0.2rem 0.6rem; font-size: 0.75rem; }
+
+  .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .career-kompetenz { background: white; border-radius: 6px; padding: 1.2rem 1.4rem; margin-bottom: 0.8rem; box-shadow: 0 2px 6px rgba(0,0,0,0.07); border-left: 4px solid var(--gold); }
+  .career-kompetenz h4 { color: var(--navy); font-size: 0.96rem; margin-bottom: 0.3rem; }
+  .career-kompetenz p { font-size: 0.87rem; color: #555; }
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+
+  .diss-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .diss-stat { background: var(--navy); color: white; border-radius: 6px; padding: 1rem; text-align: center; }
+  .diss-stat .num { font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+  .diss-stat .lbl { font-size: 0.78rem; opacity: 0.8; margin-top: 0.2rem; }
+  .phase-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0; margin: 1.5rem 0; }
+  .phase { background: var(--navy); color: white; padding: 1rem 0.8rem; text-align: center; position: relative; }
+  .phase:not(:last-child)::after { content: '\203A'; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--gold); z-index: 1; }
+  .phase h4 { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .phase p { font-size: 0.75rem; opacity: 0.8; }
+  .framework-box { background: linear-gradient(135deg, var(--navy) 0%, #0f3a60 100%); border-radius: 10px; padding: 2rem; margin: 1.5rem 0; text-align: center; }
+  .framework-box h3 { color: var(--gold); font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .framework-box .sub { color: rgba(255,255,255,0.7); font-size: 0.88rem; margin-bottom: 1.5rem; }
+  .mstm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .mstm-cell { background: rgba(255,255,255,0.08); border-radius: 8px; padding: 1.2rem; text-align: left; border-top: 3px solid var(--gold); }
+  .mstm-cell .letter { font-size: 2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .mstm-cell .word { color: white; font-weight: 700; font-size: 0.95rem; margin: 0.2rem 0; }
+  .mstm-cell .detail { color: rgba(255,255,255,0.7); font-size: 0.8rem; }
+  .proposition-list { list-style: none; margin: 1rem 0; }
+  .proposition-list li { display: flex; gap: 0.8rem; align-items: flex-start; margin-bottom: 0.8rem; }
+  .prop-badge { background: var(--teal); color: white; border-radius: 50%; width: 28px; height: 28px; min-width: 28px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
+  .proposition-list li p { font-size: 0.9rem; color: #444; padding-top: 0.2rem; }
+  .archetype-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .archetype-table th { background: var(--navy); color: white; padding: 0.6rem 0.8rem; text-align: left; }
+  .archetype-table td { padding: 0.5rem 0.8rem; border-bottom: 1px solid #e5eaf0; vertical-align: top; }
+  .archetype-table tr:nth-child(even) td { background: #f7f9fc; }
+  .cluster-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .cluster-card { background: white; border-radius: 6px; padding: 1.3rem; box-shadow: 0 2px 8px rgba(0,0,0,0.07); border-left: 4px solid var(--teal); }
+  .cluster-card .icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .cluster-card h4 { color: var(--navy); font-size: 0.95rem; margin-bottom: 0.4rem; }
+  .cluster-card p { font-size: 0.85rem; color: #555; }
+
+  #kontakt { background: var(--navy); color: white; padding: 4rem 2rem; text-align: center; }
+  #kontakt h2 { color: var(--gold); border-bottom-color: var(--gold); }
+  .contact-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem; }
+  .contact-item { text-align: center; }
+  .contact-item .ico { width: 48px; height: 48px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin: 0 auto 0.6rem; }
+  .contact-item p { font-size: 0.88rem; opacity: 0.85; }
+  .contact-item a { color: var(--gold); }
+  footer { background: #111827; color: #8896a5; text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+
+  @media (max-width: 768px) { .two-col-grid { grid-template-columns: 1fr; } .criteria-table { font-size: 0.82rem; } .criteria-table th, .criteria-table td { padding: 0.5rem 0.6rem; } }
+  @media (max-width: 640px) {
+    nav ul { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: var(--navy); padding: 1rem; }
+    nav ul.open { display: flex; }
+    .hamburger { display: flex; }
+    #hero h1 { font-size: 1.7rem; }
+    section { padding: 2.5rem 1rem; }
+    section.alt-bg > .inner { padding: 2.5rem 1rem; }
+    .stats-row { gap: 0.6rem; }
+    .stat { min-width: 100px; padding: 0.9rem 1rem; }
+    .stat .num { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Dr. Christian Neusser</div>
+  <ul id="menu">
+    <li><a href="#profile">Profile</a></li>
+    <li><a href="#fit">Fit</a></li>
+    <li><a href="#cv">CV</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#dissertation">Dissertation</a></li>
+    <li><a href="#kontakt">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+
+<section id="hero">
+  <div class="subtitle">Application &middot; Professor of Practice in Mittelstand Strategy</div>
+  <h1>Dr. Christian Neusser</h1>
+  <p class="tagline">Practitioner-scholar of the German Mittelstand. Twenty-five years as CFO, CEO and Chief Restructuring Officer, a doctorate on Mittelstand succession and governance, and two decades of teaching, exactly the profile the Commerzbank Mittelstandsinstitut is built to need.</p>
+  <div class="badges">
+    <span class="badge">DBA Straight Pass &middot; Henley / Reading</span>
+    <span class="badge">25+ years C-level (CFO / CEO / CRO)</span>
+    <span class="badge">40+ mandates</span>
+    <span class="badge">20+ years teaching</span>
+    <span class="badge">MSTM Framework</span>
+  </div>
+  <a class="cta-btn" href="#fit">How I fit the role</a>
+</section>
+
+<section id="profile">
+  <h2 class="section-title">Profile</h2>
+  <p class="section-lead">Strategy and financing in the Mittelstand, from both sides of the table: as an operating executive and as a researcher.</p>
+  <div class="cards-3">
+    <div class="card">
+      <div class="icon">&#127891;</div>
+      <h3>Academic foundation</h3>
+      <p>DBA with Straight Pass (Henley Business School, University of Reading, 2026). The MSTM framework on external succession governance. Published in the Journal of Family Business Strategy; further work under review at Family Business Review and Entrepreneurship Theory &amp; Practice.</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#128188;</div>
+      <h3>CFO and CRO practice</h3>
+      <p>Twenty-five years at C-level across 40+ mandates, including twelve years as commercial managing director of a family-owned Mittelstand machine builder. Strategy, restructuring, financing and succession, lived in the boardroom.</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#127979;</div>
+      <h3>Teaching for students and executives</h3>
+      <p>Twenty years of uninterrupted teaching (DHBW, DHBW CAS at master and executive level, Henley in English). Case method, business and deal simulations, a case library drawn from real mandates.</p>
+    </div>
+  </div>
+</section>
+
+<div class="alt-bg"><div class="inner" id="fit">
+  <h2 class="section-title">How I meet the call</h2>
+  <p class="section-lead">The position asks for a practitioner-scholar of the Mittelstand. Here is the match, criterion by criterion.</p>
+  <div class="table-wrap">
+  <table class="criteria-table">
+    <thead><tr><th>Requirement (call)</th><th>Type</th><th>Evidence</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>PhD or equivalent in business administration / economics</td><td><span class="tag-muss">Must</span></td><td>DBA (Henley / Reading, Straight Pass); MSc &amp; MBA (Henley); Dipl.-Betriebswirt; ongoing Habilitation (Siegen)</td><td class="check">&#10003;</td></tr>
+      <tr><td>Senior practice and leadership relevant to the Mittelstand</td><td><span class="tag-muss">Must</span></td><td>25+ years CFO / CEO / CRO; 40+ mandates; 12 years CFO of a family Mittelstand SME (FATH)</td><td class="check">&#10003;</td></tr>
+      <tr><td>Excellence in practice-oriented teaching for students and executives</td><td><span class="tag-muss">Must</span></td><td>20+ years teaching; DHBW CAS at executive level; Henley in English; simulations and own case library</td><td class="check">&#10003;</td></tr>
+      <tr><td>Thought leader and trusted advisor in strategy, management, innovation, governance</td><td><span class="tag-muss">Must</span></td><td>EURAM track chair; "Family Business Weekly"; advisory boards; CRO and trusted-advisor mandates</td><td class="check">&#10003;</td></tr>
+      <tr><td>Strong network with industry, family businesses, entrepreneurs, associations</td><td><span class="tag-muss">Must</span></td><td>Deep Mittelstand and family-firm network; advisory boards; banking relationships (Sparkasse, KPMG, 150-bank refinancing)</td><td class="check">&#10003;</td></tr>
+      <tr><td>Practice-based scholarship (applied research, cases, publications)</td><td><span class="tag-muss">Must</span></td><td>JFBS (published); FBR and ET&amp;P (under review); case writing; AOM / EURAM</td><td class="check">&#10003;</td></tr>
+      <tr><td>Collaboration with universities, research institutions, corporate partners</td><td><span class="tag-muss">Must</span></td><td>Henley / Reading, Siegen, Witten/Herdecke; corporate mandates; international co-authors</td><td class="check">&#10003;</td></tr>
+      <tr><td>Outstanding communication in German and English</td><td><span class="tag-muss">Must</span></td><td>German native; English C1/C2; all Henley teaching in English; presents to boards</td><td class="check">&#10003;</td></tr>
+      <tr><td>International professional and academic exposure</td><td><span class="tag-muss">Must</span></td><td>Mandates in France, Poland, Hungary, China, the US; AOM, EURAM, IFERA; UK doctorate</td><td class="check">&#10003;</td></tr>
+      <tr><td>Knowledge of German a distinct advantage</td><td><span class="tag-soll">Plus</span></td><td>Native speaker</td><td class="check">&#10003;</td></tr>
+      <tr><td>Executive education in strategy, management, innovation</td><td><span class="tag-kann">Desirable</span></td><td>DHBW CAS Heilbronn (master / executive); 1,000+ certified in PM academy; corporate trainings</td><td class="check">&#10003;</td></tr>
+      <tr><td>Entrepreneurial mindset</td><td><span class="tag-kann">Desirable</span></td><td>Founder and MD of Phalanx and VEND; business angel (Scopo, ika ika)</td><td class="check">&#10003;</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></div>
+
+<section id="cv">
+  <h2 class="section-title">Academic and Professional Background</h2>
+  <div class="two-col-grid">
+    <div>
+      <h3 style="color:var(--navy); margin-bottom:1rem; font-size:1.1rem;">&#127891; Education</h3>
+      <div class="career-kompetenz"><h4>DBA, University of Reading / Henley Business School (2021&ndash;2026)</h4><p>Straight Pass. Dissertation on external succession in German family manufacturing SMEs; MSTM framework.</p></div>
+      <div class="career-kompetenz"><h4>Habilitation / Research Associate, University of Siegen (since 2025)</h4><p>Chair of Family Business (FBEO).</p></div>
+      <div class="career-kompetenz"><h4>MSc Business Management Research, Henley (2018&ndash;2021)</h4><p>Merit.</p></div>
+      <div class="career-kompetenz"><h4>Executive MBA, Henley (2014&ndash;2017)</h4><p>Leadership and General Management. Merit.</p></div>
+      <div class="career-kompetenz"><h4>Dipl.-Betriebswirt (FH), Nuremberg (2001&ndash;2005)</h4><p>Accounting, controlling, taxation.</p></div>
+    </div>
+    <div>
+      <h3 style="color:var(--navy); margin-bottom:1rem; font-size:1.1rem;">&#127942; Key competencies</h3>
+      <div class="career-kompetenz"><h4>Mittelstand finance</h4><p>HGB and IFRS consolidation, treasury, working capital, capital structure, recapitalisation, banking relationships.</p></div>
+      <div class="career-kompetenz"><h4>Strategy and transformation</h4><p>Target operating models, business-model refocusing, turnaround and restructuring (IDW S6), PMO build-up.</p></div>
+      <div class="career-kompetenz"><h4>M&amp;A and transactions</h4><p>Carve-outs, vendor due diligence, stand-alone modelling, process to signing; KPMG transaction services.</p></div>
+      <div class="career-kompetenz"><h4>Governance and succession</h4><p>External management succession, family governance, advisory-board work; the subject of my research.</p></div>
+    </div>
+  </div>
+
+  <h3 style="color:var(--navy); margin:2.5rem 0 1rem; font-size:1.1rem;">Career timeline (selected mandates)</h3>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">2005&ndash;2016</div><div class="tl-title">CFO / CRO, FATH Group (family Mittelstand machine builder, ~60m EUR)</div><div class="tl-desc">Twelve years building group finance, HGB and IFRS consolidation, treasury, international expansion; recapitalisation of ~7m EUR.</div></div>
+    <div class="tl-item"><div class="tl-date">2017</div><div class="tl-title">CFO Riedel / CEO Nachtmann Group (~350m EUR)</div><div class="tl-desc">Refinancing of working-capital lines &gt;20m EUR; supported the family-internal succession.</div></div>
+    <div class="tl-item"><div class="tl-date">2018&ndash;2020</div><div class="tl-title">Transformation lead, DB Regio (rail, ~8.7bn EUR group)</div><div class="tl-desc">Target Operating Model, leadership model, PMO and project governance.</div></div>
+    <div class="tl-item"><div class="tl-date">2020&ndash;2022</div><div class="tl-title">CEO / CRO, Kuechenquelle (~120m EUR)</div><div class="tl-desc">Full digital transformation and business-model refocusing; recapitalisation.</div></div>
+    <div class="tl-item"><div class="tl-date">2023&ndash;2024</div><div class="tl-title">CRO, V. Fraas (textile, ~80m EUR)</div><div class="tl-desc">Turnaround of a heritage manufacturer; IDW S6 concept; organisational redesign.</div></div>
+    <div class="tl-item"><div class="tl-date">2024&ndash;2025</div><div class="tl-title">CRO and MD HVAC, Groupe Atlantic (~2.8bn EUR)</div><div class="tl-desc">Restructured five plants across five countries; group-wide PMO; &gt;10m EUR p.a. savings.</div></div>
+    <div class="tl-item"><div class="tl-date">since 2010</div><div class="tl-title">Managing Director, Phalanx GmbH</div><div class="tl-desc">Advisory for transformation, transaction and succession in the German Mittelstand; investment holding.</div></div>
+  </div>
+</section>
+
+<div class="alt-bg"><div class="inner" id="teaching">
+  <h2 class="section-title">Teaching &amp; Didactics</h2>
+  <p class="section-lead">Real strategic problems first, theory second, for degree students and executives across Frankfurt School's programmes.</p>
+  <div class="teach-grid">
+    <div class="teach-card"><h4>Mittelstand Strategy &amp; Transformation</h4><p>Strategic options, prioritisation and renewal under disruption, taught from real transformations (Kuechenquelle, Groupe Atlantic, DB Regio).</p></div>
+    <div class="teach-card"><h4>Corporate Finance &amp; SME Financing</h4><p>Capital structure, working capital, recapitalisation and bank relationships, the financing half of the Institute's remit.</p></div>
+    <div class="teach-card"><h4>Family Business Governance &amp; Succession</h4><p>Ownership, governance and the handover to external management, built on the MSTM framework.</p></div>
+    <div class="teach-card"><h4>Leadership, Restructuring &amp; Resilience</h4><p>Leading change under pressure; a coaching-grounded treatment of resistance and motivation (Henley PGCert).</p></div>
+    <div class="teach-card"><h4>Formats</h4><p>Case method, business and deal simulations, a project-based "Mittelstand Lab" with owners and CFOs as guests, reflective AI use.</p></div>
+    <div class="teach-card"><h4>Audiences and language</h4><p>Bachelor, master, MBA/EMBA and executive education; delivery in English as evidenced at Henley.</p></div>
+  </div>
+</div></div>
+
+<section id="publications">
+  <h2 class="section-title">Publications (selection)</h2>
+  <p class="section-lead">Practice-based scholarship across academic and practitioner outlets.</p>
+  <div class="pub-card"><span class="pub-status published">Published</span><p>Neusser, C. (2025). Ecological succession as a model for family business transitions. <em>Journal of Family Business Strategy</em> (open access).</p></div>
+  <div class="pub-card forthcoming"><span class="pub-status forthcoming">Forthcoming</span><p>Neusser, C., &amp; Belitski, M. (2026). Ecological models in family business succession. In Clauss, Calabro, &amp; Heider (Eds.), <em>Elgar Companion to Family Business and the UN SDGs</em>. Edward Elgar.</p></div>
+  <div class="pub-card review"><span class="pub-status review">Under review</span><p>Neusser, C., &amp; Belitski, M. (2026). Navigating family business succession: Balancing tradition and change. <em>Family Business Review</em>.</p></div>
+  <div class="pub-card review"><span class="pub-status review">Under review</span><p>Neusser, C., Vershinina, N., Mismetti, M., &amp; De Massis, A. (2026). Innovation pathways in family firms. <em>Entrepreneurship Theory &amp; Practice</em>.</p></div>
+</section>
+
+<div class="alt-bg"><div class="inner" id="research">
+  <h2 class="section-title">Research Agenda 2026&ndash;2029</h2>
+  <p class="section-lead">Extending the MSTM programme along the Institute's twin focus: strategy and financing in the Mittelstand.</p>
+  <div class="research-pillars">
+    <div class="pillar">
+      <h3>Strand A: Governance &amp; strategic-financial decisions</h3>
+      <p>How governance configurations shape strategic and financing choices when Mittelstand firms change ownership or management.</p>
+      <div class="journal-pills"><span class="pill">JFBS</span><span class="pill">Family Business Review</span></div>
+    </div>
+    <div class="pillar">
+      <h3>Strand B: Financing &amp; capital structure</h3>
+      <p>How capital structure and financing choices evolve through succession and restructuring. Connects directly to the Commerzbank financing perspective.</p>
+      <div class="journal-pills"><span class="pill">Small Business Economics</span><span class="pill">J. Corporate Finance</span></div>
+    </div>
+    <div class="pillar">
+      <h3>Strand C: Strategic renewal &amp; resilience</h3>
+      <p>Strategic renewal under technological disruption and geopolitical uncertainty, through a dynamic-capabilities lens.</p>
+      <div class="journal-pills"><span class="pill">Long Range Planning</span><span class="pill">JSBM</span></div>
+    </div>
+  </div>
+</div></div>
+
+<section id="dissertation">
+  <h2 class="section-title">Dissertation &amp; MSTM Framework</h2>
+  <p class="section-lead">DBA Straight Pass &middot; Henley Business School / University of Reading &middot; January 2026</p>
+
+  <div style="background:var(--light); border-left:4px solid var(--gold); border-radius:0 6px 6px 0; padding:1.2rem 1.5rem; margin-bottom:1.5rem;">
+    <p style="font-size:0.92rem; color:#444;"><strong>Neusser, C. (2026).</strong> <em>Mechanisms, Structure, Trust &amp; Mandate: A Grounded Theory of External Succession Governance in German Family Manufacturing SMEs.</em> DBA Dissertation, Henley Business School, University of Reading. <strong>Result: Straight Pass</strong> (no revisions required, the highest classification).</p>
+  </div>
+
+  <div class="diss-stats">
+    <div class="diss-stat"><div class="num">102</div><div class="lbl">Interviews</div></div>
+    <div class="diss-stat"><div class="num">42</div><div class="lbl">Companies</div></div>
+    <div class="diss-stat"><div class="num">8</div><div class="lbl">Focus cases</div></div>
+    <div class="diss-stat"><div class="num">34</div><div class="lbl">Validation cases</div></div>
+    <div class="diss-stat"><div class="num">6</div><div class="lbl">Propositions</div></div>
+    <div class="diss-stat"><div class="num">16</div><div class="lbl">Actor archetypes</div></div>
+  </div>
+
+  <h3 style="color:var(--navy); margin:1.5rem 0 0.5rem; font-size:1.05rem;">Research design &amp; method</h3>
+  <p style="font-size:0.92rem; color:#555; margin-bottom:1rem;">Qualitative analysis following the <strong>Gioia methodology</strong>: inductive first-order concepts from raw data, condensed into second-order themes and aggregate theoretical dimensions. A longitudinal multi-case study in German family manufacturing SMEs, with full ethical approval from the University of Reading.</p>
+
+  <h3 style="color:var(--navy); margin:1.5rem 0 0.8rem; font-size:1.05rem;">Five-phase model of external succession</h3>
+  <div class="phase-flow">
+    <div class="phase"><h4>1 &middot; Trigger</h4><p>Triggering event and decision for an external successor</p></div>
+    <div class="phase"><h4>2 &middot; Selection</h4><p>Recruitment, candidate choice and contracting</p></div>
+    <div class="phase"><h4>3 &middot; Onboarding</h4><p>Integration, relationship building and role clarity</p></div>
+    <div class="phase"><h4>4 &middot; Legitimation</h4><p>Symbolic and institutional legitimation of authority</p></div>
+    <div class="phase"><h4>5 &middot; Renewal / Exit</h4><p>Mandate renewal or structured departure</p></div>
+  </div>
+
+  <div class="framework-box">
+    <h3>The MSTM Framework (Neusser, 2026)</h3>
+    <p class="sub">Four interdependent dimensions of successful external succession in family firms</p>
+    <div class="mstm-grid">
+      <div class="mstm-cell"><div class="letter">M</div><div class="word">Mechanisms</div><div class="detail">Formal governance processes: recruitment, contracting, remuneration, reporting structures and performance monitoring.</div></div>
+      <div class="mstm-cell"><div class="letter">S</div><div class="word">Structure</div><div class="detail">Institutional scaffolding: supervisory bodies, family council, shareholder committees, role boundaries and decision architecture.</div></div>
+      <div class="mstm-cell"><div class="letter">T</div><div class="word">Trust</div><div class="detail">Competence-based and relational trust; symbolic legitimation; reputation transfer and trust building over time.</div></div>
+      <div class="mstm-cell"><div class="letter">M</div><div class="word">Mandate</div><div class="detail">Formal and symbolic decision authority; clarity of scope; the limits of operational autonomy.</div></div>
+    </div>
+  </div>
+
+  <div class="two-col-grid" style="align-items:start; margin-top:2rem;">
+    <div>
+      <h3 style="color:var(--navy); margin-bottom:1rem; font-size:1.05rem;">Six research propositions</h3>
+      <ul class="proposition-list">
+        <li><span class="prop-badge">P1</span><p>The clearer the formal governance mechanisms at handover, the lower the mandate ambiguity of the external successor.</p></li>
+        <li><span class="prop-badge">P2</span><p>Structural clarity positively moderates the link between trust and mandate stability.</p></li>
+        <li><span class="prop-badge">P3</span><p>Competence-based trust forms earlier than relational trust; both are necessary for mandate renewal.</p></li>
+        <li><span class="prop-badge">P4</span><p>Symbolic legitimation by the owning family significantly raises the successor's perceived authority with internal stakeholders.</p></li>
+        <li><span class="prop-badge">P5</span><p>Actor archetypes moderate the effectiveness of governance mechanisms phase by phase.</p></li>
+        <li><span class="prop-badge">P6</span><p>Success clusters are determined by governance-narrative configurations, not by individual competence alone.</p></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--navy); margin-bottom:1rem; font-size:1.05rem;">16 actor archetypes</h3>
+      <div class="criteria-box" style="padding:0;">
+        <table class="archetype-table">
+          <thead><tr><th>Stakeholder group</th><th>Archetypes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Predecessor</strong></td><td>Architect &middot; Ghost &middot; Gatekeeper &middot; Refugee</td></tr>
+            <tr><td><strong>Owning family</strong></td><td>Anchor &middot; Phantom Owner &middot; Internal Competitor &middot; Narrator</td></tr>
+            <tr><td><strong>Successor</strong></td><td>Integrator &middot; Challenger &middot; Guardian &middot; Misfit</td></tr>
+            <tr><td><strong>Advisors &amp; board</strong></td><td>Process Architect &middot; Mediator &middot; Executor &middot; Symbolic Endorser</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color:var(--navy); margin:2rem 0 0.8rem; font-size:1.05rem;">Four success clusters</h3>
+  <div class="cluster-grid">
+    <div class="cluster-card"><div class="icon">&#128737;&#65039;</div><h4>Legacy Stewards</h4><p>Formalised governance; continuity narrative; culture keepers with stable, long-term mandates.</p></div>
+    <div class="cluster-card"><div class="icon">&#9889;</div><h4>Strategic Revitalisers</h4><p>Strong governance; adaptive narrative; broad transformation mandate with strategic repositioning.</p></div>
+    <div class="cluster-card"><div class="icon">&#128640;</div><h4>Crisis Intervenors</h4><p>Weak or fragmented governance; acute crisis narrative; narrow, conditional scope of action.</p></div>
+    <div class="cluster-card"><div class="icon">&#129517;</div><h4>Hybrid Navigators</h4><p>Mixed governance; contested narrative; non-linear trajectories with shifting mandates.</p></div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#e8f4f8 0%,#f4f7fa 100%); border:1px solid #b8dcea; border-radius:8px; padding:1.5rem; margin-top:2rem;">
+    <h3 style="color:var(--navy); margin-bottom:0.6rem; font-size:1rem;">&#128279; Relevance to Mittelstand strategy and financing</h3>
+    <p style="font-size:0.9rem; color:#444;">The MSTM framework connects directly to the Institute's twin focus. How do <strong>strategic choices and capital-structure decisions</strong> change after a management handover? Which <strong>governance configurations</strong> let Mittelstand firms set priorities and secure financing for innovation and transformation? How does governance clarity shape <strong>financing decisions in restructuring</strong>? These questions link the MSTM framework to the research agenda above and to the Commerzbank financing perspective at the heart of the Institute.</p>
+  </div>
+</section>
+
+<section id="kontakt">
+  <h2 class="section-title" style="color:var(--gold); border-bottom:3px solid var(--gold); display:inline-block; padding-bottom:0.4rem;">Contact</h2>
+  <div class="contact-items">
+    <div class="contact-item"><div class="ico">&#9993;</div><p><a href="mailto:christian.neusser@me.com">christian.neusser@me.com</a></p></div>
+    <div class="contact-item"><div class="ico">&#128241;</div><p>+49 151 625 00 802</p></div>
+    <div class="contact-item"><div class="ico">&#127760;</div><p><a href="https://www.christian-neusser.de">www.christian-neusser.de</a></p></div>
+    <div class="contact-item"><div class="ico">&#128214;</div><p>ORCID 0000-0001-6484-1421</p></div>
+  </div>
+</section>
+
+<footer>
+  Dr. Christian Neusser &middot; Application for the Professor of Practice in Mittelstand Strategy, Commerzbank Mittelstandsinstitut at Frankfurt School of Finance &amp; Management &middot; June 2026
+</footer>
+
+</body>
+</html>
